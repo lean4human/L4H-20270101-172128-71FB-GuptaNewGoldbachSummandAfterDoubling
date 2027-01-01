@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Number of odd primes",
+      "id": "count",
+      "lean_fragment": "Nat.Prime (4 * n - p)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p < 2n",
+      "id": "below",
+      "lean_fragment": "Finset.range (2 * n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "odd primes p",
+      "id": "odd",
+      "lean_fragment": "Nat.Prime p ∧ p % 2 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2n - p is not prime",
+      "id": "original",
+      "lean_fragment": "¬ Nat.Prime (2 * n - p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "4n - p is prime",
+      "id": "doubled",
+      "lean_fragment": "Nat.Prime (4 * n - p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for all n > 12",
+      "id": "all",
+      "lean_fragment": "∀ n : ℕ, 12 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) > 0",
+      "id": "positive",
+      "lean_fragment": "0 < guptaCount n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cfc965c9261e0af493019a1f919e4d39cc868254",
+  "reading": {
+    "en": {
+      "contribution": "This asks for a Goldbach representation of each doubled input with a smaller summand excluded from every representation of the original input.",
+      "credit": "Jaspal Gupta proposed the conjecture in the OEIS and in his November 2026 note. The Formal Conjectures authors gave the counting definition and checked the first case above the threshold.",
+      "motivation": "A representation of the doubled integer gives two prime summands. The extra restriction concerns the smaller summand and the partner it would need before doubling.",
+      "statement": "For an integer $n\\ge 2$, let $a(n)$ count the odd primes $p<2n$ such that $2n-p$ is not prime and $4n-p$ is prime. Is $a(n)>0$ for every integer $n>12$? Equivalently, for every even integer $m>24$, is there an odd prime $p<m$ which occurs in no representation of $m$ as a sum of two primes but does occur in such a representation of $2m$? For $m=26$, the qualifying primes are $5$ and $11$.",
+      "title": "New smaller prime summands in Goldbach partitions of doubles of even integers above twenty-four"
+    },
+    "zh": {
+      "contribution": "问题要求在偶数加倍后找到一种分拆，其中较小的素数从未参与原来偶数的任何分拆。",
+      "credit": "Jaspal Gupta 在 OEIS 和他于 2026 年 11 月撰写的笔记中提出了这一猜想。Formal Conjectures 作者给出了计数定义，并核验了超过门槛的第一个例子。",
+      "motivation": "加倍后的分拆含有两个素数。要检验较小的那个素数，还需查看它在加倍前所需的另一个加数。",
+      "statement": "对整数 $n\\ge 2$，记 $a(n)$ 为满足以下条件的奇素数 $p$ 的个数。要求 $p<2n$，$2n-p$ 不是素数，且 $4n-p$ 是素数。是否对每个整数 $n>12$ 都有 $a(n)>0$？等价地，对每个大于 $24$ 的偶数 $m$，是否都存在奇素数 $p<m$，它不出现在 $m$ 的任何两素数分拆中，却出现在 $2m$ 的某个两素数分拆中？例如，$m=26$ 时，符合条件的素数为 $5$ 和 $11$。",
+      "title": "大于二十四的偶数加倍后，哥德巴赫分拆中总会出现原先未用过的较小奇素数吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20270101-172128-71FB-GuptaNewGoldbachSummandAfterDoubling",
+  "review_scope": {
+    "boundary_cases": "The first required index is thirteen. There is no upper cutoff. A witness must lie below the original even integer.",
+    "correspondence": {
+      "conclusion": "At least one odd prime meets both conditions for every index above twelve.",
+      "correspondence": "The finite range ends strictly below twice the index. This makes both subtractions exact in natural numbers. The filter tests primality and oddness of the candidate, negated primality of the original difference and primality of the doubled difference. Cardinality counts each candidate once. The first required index is thirteen. There is no upper cutoff. A witness must lie below the original even integer.",
+      "definitions": "The difference $2n-p$ may equal $1$. Count each qualifying prime once. In the equivalent formulation with the even integer $m=2n$, the two differences are $m-p$ and $2m-p$.",
+      "hypotheses": "No additional hypotheses.",
+      "reviewer": "site-review-hKwHly_5uea8iVI9iSOCZnmZVDRL0mmbyihj73BcDcY",
+      "scope": "The first required index is thirteen. There is no upper cutoff. A witness must lie below the original even integer.",
+      "source_statement": "For an integer $n\\ge 2$, let $a(n)$ count the odd primes $p<2n$ such that $2n-p$ is not prime and $4n-p$ is prime. Is $a(n)>0$ for every integer $n>12$? Equivalently, for every even integer $m>24$, is there an odd prime $p<m$ which occurs in no representation of $m$ as a sum of two primes but does occur in such a representation of $2m$? For $m=26$, the qualifying primes are $5$ and $11$."
+    },
+    "dependencies": "Natural arithmetic, prime numbers, finite ranges, filtered cardinalities and ordered list equality for the finite counts.",
+    "domains": "The difference $2n-p$ may equal $1$. Count each qualifying prime once. In the equivalent formulation with the even integer $m=2n$, the two differences are $m-p$ and $2m-p$.",
+    "nonvacuity": "The index thirteen has witnesses five and eleven. At index two the candidate three gives an original difference of one, which is allowed.",
+    "preparer": "site-publication-cfc965c9261e0af493019a1f919e4d39cc868254",
+    "reviewer": "site-review-hKwHly_5uea8iVI9iSOCZnmZVDRL0mmbyihj73BcDcY",
+    "source_sha256": "091caa19e225e1ca393167a377ff96dda08cfc525bcb7661570601dc54b9324a",
+    "target_digest": "e56f7e1fa246fcc189ad7f10ad236d1ab399ffa006b3422220249f188f7fd1f4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jaspal Gupta"
+    ],
+    "locator": "OEIS A400895, revision thirty-two, lines 5 and 6, definition and positivity conjecture",
+    "path": "README.md",
+    "prior_credit": "Jaspal Gupta proposed the conjecture in the OEIS and in his November 2026 note. The Formal Conjectures authors gave the counting definition and checked the first case above the threshold.",
+    "revision": "cfc965c9261e0af493019a1f919e4d39cc868254",
+    "sha256": "091caa19e225e1ca393167a377ff96dda08cfc525bcb7661570601dc54b9324a"
+  },
+  "source_digest": "091caa19e225e1ca393167a377ff96dda08cfc525bcb7661570601dc54b9324a",
+  "sources": {
+    "README.md": {
+      "sha256": "091caa19e225e1ca393167a377ff96dda08cfc525bcb7661570601dc54b9324a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.Data.Finset.Range\nimport Mathlib.Data.Finset.Card\n\ndef guptaCount (n : ℕ) : ℕ :=\n  ((Finset.range (2 * n)).filter fun p =>\n    Nat.Prime p ∧ p % 2 = 1 ∧ ¬ Nat.Prime (2 * n - p) ∧ Nat.Prime (4 * n - p)).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 12 < n → 0 < guptaCount n\n",
+    "state": "preparing",
+    "target_digest": "e56f7e1fa246fcc189ad7f10ad236d1ab399ffa006b3422220249f188f7fd1f4"
+  },
+  "target_id": "proposition"
+}

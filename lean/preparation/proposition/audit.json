@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At thirteen exactly two primes satisfy the conditions, so the cardinality equals two.",
+      "clause": "count",
+      "conclusion": "Each satisfying prime contributes one to the single natural number in the conjecture.",
+      "definitions": "The final cardinality counts the filtered set rather than a list with repeated elements.",
+      "dependencies": "The finite range and its filter supply decidable membership and finite cardinality.",
+      "hypotheses": "A candidate has four conditions, including its bound implicit in the finite range.",
+      "nonvacuity": "At thirteen, prime five and prime eleven are both explicit members of the filtered set.",
+      "quantifiers": "At each fixed order the count is over all finite candidate primes independently.",
+      "scope_and_credit": "The count is the sequence definition given by Jaspal Gupta in line five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index thirteen the range ends at twenty-five, excluding twenty-six.",
+      "clause": "below",
+      "conclusion": "Every odd prime below twice the index is included in the initial candidate range.",
+      "definitions": "The finite range of twice the index excludes its upper endpoint.",
+      "dependencies": "The range membership criterion also ensures both natural differences are positive.",
+      "hypotheses": "The prime test discards both zero and one that are present as range elements.",
+      "nonvacuity": "At index thirteen both five and eleven are strictly below twenty-six.",
+      "quantifiers": "The candidate variable ranges over natural numbers strictly below twice the index.",
+      "scope_and_credit": "The strict inequality comes from the publisher's defining line five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index two prime three qualifies and prime two is excluded by parity.",
+      "clause": "odd",
+      "conclusion": "Thus prime two and odd composite candidates are excluded by the respective tests.",
+      "definitions": "The remainder one after division by two is the standard oddness condition.",
+      "dependencies": "The natural modulo operation combines with the natural primality predicate.",
+      "hypotheses": "The explicit prime test remains alongside parity, allowing only odd primes.",
+      "nonvacuity": "Prime five is an odd prime and supplies a witness at the first conjectured index.",
+      "quantifiers": "The same parity and primality conditions apply to each candidate from the finite range.",
+      "scope_and_credit": "Gupta explicitly requires odd primes in both the definition and the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index two the complement of prime three is one, which is nonprime.",
+      "clause": "original",
+      "conclusion": "The candidate occurs in no Goldbach partition of the smaller even input precisely when the complement is nonprime.",
+      "definitions": "The test is logical negation of primality and includes the positive number one.",
+      "dependencies": "Natural subtraction agrees with the integer difference under the explicit strict upper bound.",
+      "hypotheses": "Because the prime is strictly below twice the index, the difference is positive without natural truncation.",
+      "nonvacuity": "At index thirteen, prime five has complement twenty-one, a composite positive number.",
+      "quantifiers": "For every candidate prime the filter tests the complementary difference at the smaller input.",
+      "scope_and_credit": "The revised wording of Gupta's publisher entry is nonprime, as is the companion note's example at thirty.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first eligible index thirteen, the two larger complements are forty-seven and forty-one.",
+      "clause": "doubled",
+      "conclusion": "Primality of this difference ensures an actual two-prime representation at the doubled input.",
+      "definitions": "The larger complement is four times the index less the candidate prime.",
+      "dependencies": "The same arithmetic and primality predicate suffice for both numbers of the larger representation.",
+      "hypotheses": "The bound at twice the index makes the larger difference positive as well.",
+      "nonvacuity": "At index thirteen prime five and its complement forty-seven sum to the doubled input fifty-two.",
+      "quantifiers": "Every candidate from the same finite range must also pass the larger-input difference test.",
+      "scope_and_credit": "The doubled-input test is given explicitly in the original counting rule and main conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index twelve is excluded and is a zero. Index thirteen is included and gives two.",
+      "clause": "all",
+      "conclusion": "All even inputs greater than twenty-four are covered by the same target.",
+      "definitions": "The natural index corresponds bijectively to an even integer by multiplying by two.",
+      "dependencies": "Natural order and the even-input conversion preserve the strict endpoint exactly.",
+      "hypotheses": "The hypothesis is strict, with no finite ceiling from the author's reported experiment.",
+      "nonvacuity": "Index thirteen provides a witness to the size hypothesis and to the desired positivity there.",
+      "quantifiers": "A single universal quantifier requires the assertion at every order above twelve.",
+      "scope_and_credit": "The unrestricted quantifier is the conjectural part of source line six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The visible count at thirteen is two, and the count at excluded index twelve is zero.",
+      "clause": "positive",
+      "conclusion": "The conclusion is exactly that some odd prime passes both difference tests at each input.",
+      "definitions": "Strict positivity of a finite cardinality is equivalent to nonempty membership.",
+      "dependencies": "Finite cardinality and its strict comparison to zero express the existence test.",
+      "hypotheses": "There is no required uniform choice of prime across different values of the index.",
+      "nonvacuity": "For thirteen, either of the two verified members already proves positivity.",
+      "quantifiers": "For each fixed eligible index, at least one witness is required to make the count positive.",
+      "scope_and_credit": "Gupta's conjecture asks for positive count rather than any stronger growing lower bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0bba2f6b2027b65826719418dd5e629c4080ffbed51f8765014257ccd1e4f404",
+  "repository": "lean4human/L4H-20270101-172128-71FB-GuptaNewGoldbachSummandAfterDoubling",
+  "reviewer_operation": "site-review-hKwHly_5uea8iVI9iSOCZnmZVDRL0mmbyihj73BcDcY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entire source question splits into the prime count and the unrestricted positivity threshold. A bijection between indices and even inputs translates the size bound and both complements. The finite filter includes precisely the eligible odd primes, and nonempty membership is equivalent to the strict cardinality bound. The translations and Lean retain all these conditions and both smaller boundary cases were checked.",
+  "source_digest": "091caa19e225e1ca393167a377ff96dda08cfc525bcb7661570601dc54b9324a",
+  "target_id": "proposition"
+}
