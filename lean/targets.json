@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "e56f7e1fa246fcc189ad7f10ad236d1ab399ffa006b3422220249f188f7fd1f4",
-      "source": {
-        "revision": "cfc965c9261e0af493019a1f919e4d39cc868254",
-        "path": "README.md",
-        "sha256": "091caa19e225e1ca393167a377ff96dda08cfc525bcb7661570601dc54b9324a",
-        "authors": [
-          "Jaspal Gupta"
-        ],
-        "locator": "OEIS A400895, revision thirty-two, lines 5 and 6, definition and positivity conjecture",
-        "prior_credit": "Jaspal Gupta proposed the conjecture in the OEIS and in his November 2026 note. The Formal Conjectures authors gave the counting definition and checked the first case above the threshold."
-      },
       "reading": {
         "en": {
           "statement": "For an integer $n\\ge 2$, let $a(n)$ count the odd primes $p<2n$ such that $2n-p$ is not prime and $4n-p$ is prime. Is $a(n)>0$ for every integer $n>12$? Equivalently, for every even integer $m>24$, is there an odd prime $p<m$ which occurs in no representation of $m$ as a sum of two primes but does occur in such a representation of $2m$? For $m=26$, the qualifying primes are $5$ and $11$.",
@@ -35,7 +23,43 @@
           "title": "大于二十四的偶数加倍后，哥德巴赫分拆中总会出现原先未用过的较小奇素数吗？",
           "value": "问题要求在偶数加倍后找到一种分拆，其中较小的素数从未参与原来偶数的任何分拆。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The first required index is thirteen. There is no upper cutoff. A witness must lie below the original even integer.",
+        "correspondence": {
+          "conclusion": "At least one odd prime meets both conditions for every index above twelve.",
+          "correspondence": "The finite range ends strictly below twice the index. This makes both subtractions exact in natural numbers. The filter tests primality and oddness of the candidate, negated primality of the original difference and primality of the doubled difference. Cardinality counts each candidate once. The first required index is thirteen. There is no upper cutoff. A witness must lie below the original even integer.",
+          "definitions": "The difference $2n-p$ may equal $1$. Count each qualifying prime once. In the equivalent formulation with the even integer $m=2n$, the two differences are $m-p$ and $2m-p$.",
+          "hypotheses": "No additional hypotheses.",
+          "reviewer": "site-review-hKwHly_5uea8iVI9iSOCZnmZVDRL0mmbyihj73BcDcY",
+          "scope": "The first required index is thirteen. There is no upper cutoff. A witness must lie below the original even integer.",
+          "source_statement": "For an integer $n\\ge 2$, let $a(n)$ count the odd primes $p<2n$ such that $2n-p$ is not prime and $4n-p$ is prime. Is $a(n)>0$ for every integer $n>12$? Equivalently, for every even integer $m>24$, is there an odd prime $p<m$ which occurs in no representation of $m$ as a sum of two primes but does occur in such a representation of $2m$? For $m=26$, the qualifying primes are $5$ and $11$."
+        },
+        "dependencies": "Natural arithmetic, prime numbers, finite ranges, filtered cardinalities and ordered list equality for the finite counts.",
+        "domains": "The difference $2n-p$ may equal $1$. Count each qualifying prime once. In the equivalent formulation with the even integer $m=2n$, the two differences are $m-p$ and $2m-p$.",
+        "evidence": {
+          "audit_sha256": "44f42576cece615bd3db72e083252f07e5a3a2e328a46019e3298efffbcb1700",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0bba2f6b2027b65826719418dd5e629c4080ffbed51f8765014257ccd1e4f404"
+        },
+        "nonvacuity": "The index thirteen has witnesses five and eleven. At index two the candidate three gives an original difference of one, which is allowed.",
+        "preparer": "site-publication-cfc965c9261e0af493019a1f919e4d39cc868254",
+        "reviewer": "site-review-hKwHly_5uea8iVI9iSOCZnmZVDRL0mmbyihj73BcDcY",
+        "source_sha256": "091caa19e225e1ca393167a377ff96dda08cfc525bcb7661570601dc54b9324a",
+        "target_digest": "e56f7e1fa246fcc189ad7f10ad236d1ab399ffa006b3422220249f188f7fd1f4"
+      },
+      "source": {
+        "authors": [
+          "Jaspal Gupta"
+        ],
+        "locator": "OEIS A400895, revision thirty-two, lines 5 and 6, definition and positivity conjecture",
+        "path": "README.md",
+        "prior_credit": "Jaspal Gupta proposed the conjecture in the OEIS and in his November 2026 note. The Formal Conjectures authors gave the counting definition and checked the first case above the threshold.",
+        "revision": "cfc965c9261e0af493019a1f919e4d39cc868254",
+        "sha256": "091caa19e225e1ca393167a377ff96dda08cfc525bcb7661570601dc54b9324a"
+      },
+      "state": "ready",
+      "target_digest": "e56f7e1fa246fcc189ad7f10ad236d1ab399ffa006b3422220249f188f7fd1f4"
     }
   }
 }
